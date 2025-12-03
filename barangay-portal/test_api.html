@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>API Test</h1>
+
+    <h2>Test GET /api/announcements</h2>
+    <button onclick="testGet()">Test GET</button>
+    <div id="get-result"></div>
+
+    <h2>Test POST /api/requests</h2>
+    <form id="test-form">
+        <input type="text" name="first_name" value="John" required><br>
+        <input type="text" name="last_name" value="Doe" required><br>
+        <input type="email" name="email" value="john@example.com" required><br>
+        <input type="text" name="service_type" value="certificate" required><br>
+        <input type="text" name="sub_type" value="barangay_clearance" required><br>
+        <textarea name="details">Test request</textarea><br>
+        <button type="submit">Submit Request</button>
+    </form>
+    <div id="post-result"></div>
+
+    <script>
+        async function testGet() {
+            try {
+                const response = await fetch('/api/announcements');
+                const result = await response.text();
+                document.getElementById('get-result').innerHTML = '<pre>' + result + '</pre>';
+            } catch (error) {
+                document.getElementById('get-result').innerHTML = 'Error: ' + error.message;
+            }
+        }
+
+        document.getElementById('test-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = {
+                first_name: formData.get('first_name'),
+                last_name: formData.get('last_name'),
+                email: formData.get('email'),
+                service_type: formData.get('service_type'),
+                sub_type: formData.get('sub_type'),
+                details: formData.get('details')
+            };
+
+            try {
+                const response = await fetch('/api/requests', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.text();
+                document.getElementById('post-result').innerHTML = '<pre>' + result + '</pre>';
+            } catch (error) {
+                document.getElementById('post-result').innerHTML = 'Error: ' + error.message;
+            }
+        });
+    </script>
+</body>
+</html>

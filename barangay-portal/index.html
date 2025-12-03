@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangay Eco-Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* Additional inline styles for enhanced visual effects */
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.1) 0%, rgba(37, 99, 235, 0.1) 100%);
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #059669, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover-lift:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-blue-50 min-h-screen">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gradient">Barangay Eco-Portal</h1>
+                        <p class="text-sm text-gray-600">Building Sustainable Communities Together</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <button onclick="showSection('home')" class="nav-btn active" data-section="home">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </button>
+                    <button onclick="showSection('services')" class="nav-btn" data-section="services">
+                        <i class="fas fa-file-alt mr-2"></i>Services
+                    </button>
+                    <button onclick="showSection('environment')" class="nav-btn" data-section="environment">
+                        <i class="fas fa-leaf mr-2"></i>Environment
+                    </button>
+                    <button onclick="showSection('officials')" class="nav-btn" data-section="officials">
+                        <i class="fas fa-users mr-2"></i>Officials
+                    </button>
+                    <button onclick="showSection('feedback')" class="nav-btn" data-section="feedback">
+                        <i class="fas fa-comment mr-2"></i>Feedback
+                    </button>
+                </nav>
+                <!-- Mobile menu button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden">
+                    <i class="fas fa-bars text-gray-600"></i>
+                </button>
+            </div>
+            <!-- Mobile menu -->
+            <nav id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t">
+                <div class="flex flex-col space-y-2">
+                    <button onclick="showSection('home')" class="nav-btn active text-left" data-section="home">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </button>
+                    <button onclick="showSection('services')" class="nav-btn text-left" data-section="services">
+                        <i class="fas fa-file-alt mr-2"></i>Services
+                    </button>
+                    <button onclick="showSection('environment')" class="nav-btn text-left" data-section="environment">
+                        <i class="fas fa-leaf mr-2"></i>Environment
+                    </button>
+                    <button onclick="showSection('officials')" class="nav-btn text-left" data-section="officials">
+                        <i class="fas fa-users mr-2"></i>Officials
+                    </button>
+                    <button onclick="showSection('feedback')" class="nav-btn text-left" data-section="feedback">
+                        <i class="fas fa-comment mr-2"></i>Feedback
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Home Section -->
+        <section id="home-section" class="content-section">
+            <!-- Environmental Stats Dashboard -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="stat-card bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-blue-100">Air Quality</p>
+                                <p class="text-3xl font-bold" id="air-quality">85%</p>
+                            </div>
+                            <i class="fas fa-wind text-blue-200 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card bg-gradient-to-br from-green-500 to-green-600 text-white">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-green-100">Waste Collected</p>
+                                <p class="text-3xl font-bold" id="waste-collected">1.2T</p>
+                            </div>
+                            <i class="fas fa-recycle text-green-200 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card bg-gradient-to-br from-purple-500 to-purple-600 text-white">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-purple-100">Trees Planted</p>
+                                <p class="text-3xl font-bold" id="trees-planted">450</p>
+                            </div>
+                            <i class="fas fa-tree text-purple-200 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card bg-gradient-to-br from-cyan-500 to-cyan-600 text-white">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-cyan-100">Water Quality</p>
+                                <p class="text-3xl font-bold" id="water-quality">92%</p>
+                            </div>
+                            <i class="fas fa-tint text-cyan-200 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="action-card" onclick="showSection('services')">
+                    <i class="fas fa-file-alt text-blue-600 text-3xl mb-4"></i>
+                    <h3 class="font-semibold text-gray-900 mb-2">Certificate Requests</h3>
+                    <p class="text-sm text-gray-600">Apply for barangay certificates, clearances, and permits online.</p>
+                </div>
+                <div class="action-card" onclick="showSection('environment')">
+                    <i class="fas fa-leaf text-green-600 text-3xl mb-4"></i>
+                    <h3 class="font-semibold text-gray-900 mb-2">Environmental Data</h3>
+                    <p class="text-sm text-gray-600">View real-time environmental monitoring and sustainability metrics.</p>
+                </div>
+                <div class="action-card" onclick="showSection('officials')">
+                    <i class="fas fa-users text-purple-600 text-3xl mb-4"></i>
+                    <h3 class="font-semibold text-gray-900 mb-2">Barangay Officials</h3>
+                    <p class="text-sm text-gray-600">Contact information and directory of barangay officials.</p>
+                </div>
+                <div class="action-card" onclick="showSection('feedback')">
+                    <i class="fas fa-comment text-orange-600 text-3xl mb-4"></i>
+                    <h3 class="font-semibold text-gray-900 mb-2">Community Feedback</h3>
+                    <p class="text-sm text-gray-600">Share your thoughts and help improve our community services.</p>
+                </div>
+            </div>
+
+            <!-- Recent Announcements -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                    <i class="fas fa-calendar mr-2"></i>Recent Announcements
+                </h2>
+                <div id="announcements-list" class="space-y-4">
+                    <!-- Announcements will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services-section" class="content-section hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Barangay Services</h2>
+                <p class="text-xl text-gray-600">Access all barangay services online</p>
+            </div>
+
+            <!-- Service Request Form -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h3 class="text-xl font-semibold mb-6">Submit Service Request</h3>
+                <form id="service-request-form" class="space-y-6">
+                    <!-- Personal Information -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                            <input type="text" name="first_name" required class="form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                            <input type="text" name="last_name" required class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" name="email" required class="form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                            <input type="tel" name="phone" class="form-input">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                        <textarea name="address" required class="form-textarea" rows="3"></textarea>
+                    </div>
+
+                    <!-- Service Type -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Service Type</label>
+                        <select name="service_type" required class="form-select">
+                            <option value="">Select service type</option>
+                            <option value="certificate">Certificate</option>
+                            <option value="permit">Permit</option>
+                            <option value="assistance">Assistance</option>
+                        </select>
+                    </div>
+
+                    <!-- Sub Type -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Specific Service</label>
+                        <select name="sub_type" required class="form-select">
+                            <option value="">Select specific service</option>
+                        </select>
+                    </div>
+
+                    <!-- Details -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Details / Purpose</label>
+                        <textarea name="details" required class="form-textarea" rows="4" placeholder="Please provide details about your request..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full">
+                        Submit Request
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Environment Section -->
+        <section id="environment-section" class="content-section hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Environmental Monitoring</h2>
+                <p class="text-xl text-gray-600">Real-time environmental data and sustainability metrics</p>
+            </div>
+
+            <!-- Environmental Charts -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="chart-container">
+                    <h3 class="text-xl font-semibold mb-4">Air Quality Trend</h3>
+                    <canvas id="air-quality-chart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="text-xl font-semibold mb-4">Waste Collection</h3>
+                    <canvas id="waste-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Environmental Alerts -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-semibold mb-4">Environmental Alerts</h3>
+                <div id="environmental-alerts" class="space-y-4">
+                    <!-- Alerts will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Officials Section -->
+        <section id="officials-section" class="content-section hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Barangay Officials</h2>
+                <p class="text-xl text-gray-600">Meet your barangay leaders</p>
+            </div>
+
+            <!-- Officials Grid -->
+            <div id="officials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Officials will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Feedback Section -->
+        <section id="feedback-section" class="content-section hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Community Feedback</h2>
+                <p class="text-xl text-gray-600">Share your thoughts and help us improve</p>
+            </div>
+
+            <!-- Feedback Form -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h3 class="text-xl font-semibold mb-6">Submit Feedback</h3>
+                <form id="feedback-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                            <input type="text" name="first_name" required class="form-input">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                            <input type="text" name="last_name" required class="form-input">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" name="email" required class="form-input">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Feedback Type</label>
+                        <select name="type" required class="form-select">
+                            <option value="">Select feedback type</option>
+                            <option value="suggestion">Suggestion</option>
+                            <option value="complaint">Complaint</option>
+                            <option value="compliment">Compliment</option>
+                            <option value="concern">Concern</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Rating (1-5)</label>
+                        <div class="flex space-x-2">
+                            <input type="radio" name="rating" value="1" required> 1
+                            <input type="radio" name="rating" value="2"> 2
+                            <input type="radio" name="rating" value="3"> 3
+                            <input type="radio" name="rating" value="4"> 4
+                            <input type="radio" name="rating" value="5"> 5
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Your Feedback</label>
+                        <textarea name="content" required class="form-textarea" rows="4" placeholder="Please share your feedback..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition">
+                        Submit Feedback
+                    </button>
+                </form>
+            </div>
+
+            <!-- Recent Feedback -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-semibold mb-4">Recent Community Feedback</h3>
+                <div id="feedback-list" class="space-y-4">
+                    <!-- Feedback will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-leaf text-green-400 text-lg"></i>
+                        <span class="text-lg font-semibold">Barangay Eco-Portal</span>
+                    </div>
+                    <p class="text-sm text-gray-400">Building sustainable communities through digital innovation</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="showSection('services')" class="hover:text-green-400">Services</a></li>
+                        <li><a href="#" onclick="showSection('environment')" class="hover:text-green-400">Environment</a></li>
+                        <li><a href="#" onclick="showSection('officials')" class="hover:text-green-400">Officials</a></li>
+                        <li><a href="#" onclick="showSection('feedback')" class="hover:text-green-400">Feedback</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i>+63 2 123 4567</li>
+                        <li><i class="fas fa-envelope mr-2"></i>info@barangayeco.gov</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>123 Green Street, Eco City</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-green-400"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-green-400"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-green-400"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
